@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pallavi M | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Inter',sans-serif;
+  color:#e5e7eb;
+  line-height:1.7;
+  position:relative;
+}
+
+/* DARK BLUR BLUE BACKGROUND */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(120deg,rgba(15,23,42,.95),rgba(29,78,216,.85)),
+    url("https://images.unsplash.com/photo-1518770660439-4636190af475");
+  background-size:cover;
+  background-position:center;
+  filter:blur(14px);
+  z-index:-1;
+}
+
+/* NAVBAR */
+nav{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(15,23,42,.8);
+  backdrop-filter:blur(8px);
+  padding:14px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+nav h1{color:#93c5fd;font-size:1.1rem}
+nav a{
+  margin-left:18px;
+  color:#cbd5f5;
+  text-decoration:none;
+  font-size:.95rem;
+}
+nav a:hover{color:#93c5fd}
+
+/* HERO */
+header{padding:90px 8%}
+.hero-container{
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:40px;
+  align-items:center;
+}
+header h2{font-size:2.6rem;font-weight:700}
+header span{color:#93c5fd}
+header p{
+  margin-top:18px;
+  color:#cbd5f5;
+  max-width:720px;
+}
+
+.profile-img{
+  width:260px;
+  border-radius:18px;
+  border:3px solid rgba(255,255,255,.3);
+  box-shadow:0 20px 45px rgba(0,0,0,.45);
+}
+
+/* BUTTONS */
+.btn{
+  display:inline-block;
+  margin-top:26px;
+  margin-right:12px;
+  padding:10px 22px;
+  border-radius:6px;
+  background:#2563eb;
+  color:#fff;
+  text-decoration:none;
+  font-size:.9rem;
+}
+.btn.alt{background:#1e293b}
+.btn:hover{opacity:.9}
+
+/* SMALL BUTTON FOR CERTIFICATIONS */
+.btn-small{
+  display:inline-block;
+  padding:6px 16px;
+  font-size:0.8rem;
+  border-radius:6px;
+  background:#2563eb;
+  color:#fff;
+  text-decoration:none;
+  transition:0.3s;
+}
+.btn-small:hover{opacity:0.9;}
+
+/* SECTIONS */
+section{
+  padding:80px 8%;
+  max-width:1100px;
+  margin:auto;
+}
+section h3{
+  font-size:1.8rem;
+  margin-bottom:28px;
+  color:#e0e7ff;
+}
+
+/* CARD */
+.card{
+  background:rgba(15,23,42,.8);
+  padding:28px;
+  border-radius:14px;
+  margin-bottom:24px;
+  box-shadow:0 15px 35px rgba(0,0,0,.35);
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+}
+
+/* SKILLS */
+.skills span{
+  display:inline-block;
+  margin:6px 6px 0 0;
+  padding:7px 14px;
+  background:#1e293b;
+  color:#93c5fd;
+  border-radius:20px;
+  font-size:.85rem;
+}
+
+.contact-form{
+  max-width:500px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #334155;
+  background:#0f172a;
+  color:#e5e7eb;
+}
+
+.contact-form button{
+  background:#2563eb;
+  color:#fff;
+  border:none;
+  padding:12px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.contact-form button:hover{
+  background:#1d4ed8;
+}
+
+/* ACCOUNTS LINKS */
+.accounts a{
+  color:#93c5fd;
+  text-decoration:none;
+}
+.accounts a:hover{color:#2563eb}
+.accounts p{margin:6px 0}
+
+/* ENHANCED FOOTER STYLE */
+.footer{
+  background:rgba(15,23,42,.9); /* SAME dark blue used across site */
+  backdrop-filter:blur(8px);
+  padding:70px 8% 35px;
+  color:#e5e7eb;
+}
+
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr;
+  gap:60px;
+  align-items:flex-start;
+}
+
+.footer h4{
+  color:#93c5fd; /* SAME blue used in navbar & headings */
+  font-size:1.1rem;
+  margin-bottom:16px;
+  letter-spacing:.3px;
+}
+
+
+.footer p{
+  font-size:.95rem;
+  line-height:1.7;
+  color:#e5e7eb;
+}
+
+.footer a{
+  display:block;
+  color:#cbd5f5;
+  text-decoration:none;
+  margin:10px 0;
+  font-size:.95rem;
+  transition:color .3s ease, transform .3s ease;
+}
+
+.footer a:hover{
+  color:#93c5fd;
+  transform:translateX(4px);
+}
+
+
+.social-icons a{
+  width:44px;
+  height:44px;
+  background:#1e293b;
+  color:#93c5fd;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.05rem;
+  transition:all .3s ease;
+}
+
+.social-icons a:hover{
+  background:#2563eb;
+  color:#fff;
+  transform:translateY(-4px);
+}
+
+
+.footer-bottom{
+  text-align:center;
+  margin-top:45px;
+  font-size:.85rem;
+  color:#94a3b8;
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:18px;
+}
+
+
+@media(max-width:768px){
+  .footer-grid{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+  .social-icons{
+    justify-content:center;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<h1>Pallavi M</h1>
+<div>
+<a href="#about">About</a>
+<a href="#education">Education</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#certifications">Certifications</a>
+<a href="#experience">Experience</a>
+<a href="#accounts">Connect</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<header>
+<div class="hero-container">
+<div>
+<h2>Hello, I’m <span>Pallavi M</span></h2>
+<p>
+I am a highly motivated Computer Science Engineering undergraduate at Alliance University, Bangalore,
+graduating in 2028 with a CGPA of 9.5. I have a strong foundation in programming, data structures,
+and logical problem-solving, and I am continuously improving my skills through projects,
+certifications, and competitive coding platforms. My academic journey has been complemented by
+hands-on experience in software development, web development, and algorithm design. I am passionate
+about exploring emerging technologies such as artificial intelligence, machine learning, cloud computing,
+and VLSI systems. I actively participate in hackathons, coding challenges, and collaborative projects
+to enhance my technical skills, teamwork, and problem-solving abilities. I believe in leveraging
+technology to create practical, impactful solutions while constantly learning and adapting to new
+innovations in the field of computer science.
+</p>
+
+<a class="btn" href="#contact">Contact Me</a>
+<a class="btn alt" href="https://raw.githubusercontent.com/PallaviM-1711/Pallavi-/main/Pallavi%20M-Resume%20(4).pdf" download>
+  <i class="fas fa-download" style="margin-right:6px;"></i>Download Resume
+</a>
+
+</div>
+
+<div>
+<img
+  class="profile-img"
+  src="https://raw.githubusercontent.com/PallaviM-1711/Pallavi-/main/Image%20.jpeg"
+  alt="Pallavi M">
+</div>
+</div>
+</header>
+
+<section id="about">
+<h3>Professional Background</h3>
+<div class="card">
+I am a disciplined and goal-oriented Computer Science Engineering student with a strong passion
+for software development and problem solving. I actively work on improving my logical thinking,
+coding efficiency, and real-world application of computer science concepts through hands-on projects,
+certifications, and coding practice. Over the course of my academic journey, I have gained experience
+in multiple programming languages, data structures and algorithms, web development, database management,
+and software engineering principles. I am committed to continuous learning, keeping myself updated with
+the latest industry trends, tools, and technologies. My focus is not just on academic excellence but also
+on applying my knowledge to solve real-world problems, whether through individual projects, internships,
+or collaborative initiatives. I am enthusiastic about contributing to innovative solutions, enhancing
+user experiences, and making a meaningful impact in the tech industry.
+</div>
+</section>
+
+<section id="education">
+<h3>Education</h3>
+
+<div class="card">
+<strong>Bachelor of Technology (B.Tech) – Computer Science & Engineering</strong><br>
+Alliance University, Bangalore<br>
+Year of Graduation: 2028<br>
+CGPA: 9.5
+</div>
+
+<div class="card">
+<strong>Class XII (PUC – Intermediate)</strong><br>
+Krupanidhi PU College, Bangalore<br>
+Percentage: 93.83%
+</div>
+
+<div class="card">
+<strong>Class X (SSLC)</strong><br>
+Bangalore English High School, Bangalore<br>
+Percentage: 92.32%
+</div>
+</section>
+
+<section id="skills">
+<h3>Technical Skills</h3>
+<div class="card skills">
+<strong>Programming:</strong> <span>C</span> <span>C++</span><br><br>
+<strong>Web:</strong> <span>HTML</span> <span>CSS</span> <span>JavaScript</span><br><br>
+<strong>Database:</strong> <span>MySQL</span><br><br>
+<strong>Core CS:</strong> <span>DSA</span> <span>OOPs</span> <span>Logic Building</span><br><br>
+<strong>Tools:</strong> <span>VS Code</span> <span>GitHub</span> <span>LeetCode</span> <span>HackerRank</span>
+</div>
+</section>
+
+<section id="projects">
+<h3>Academic Projects</h3>
+<div class="grid">
+
+<div class="card">
+<img src="https://klizos.com/wp-content/uploads/AI-In-Mental-Health1-1.png" style="width:100%;border-radius:12px;margin-bottom:16px;">
+<strong>AI-Based Student Mental Wellness Platform</strong><br><br>
+Conceptual AI-driven platform designed to support student mental health through awareness,
+guidance, and early detection insights.
+</div>
+
+<div class="card">
+<img src="https://statics.topai.tools/img/tools/tripmate.webp" style="width:100%;border-radius:12px;margin-bottom:16px;">
+<strong>TripMate – Travel Information Tracker</strong><br><br>
+Web-based application that helps users organize travel plans and manage essential trip-related details.
+</div>
+
+<div class="card">
+<img src="https://tse2.mm.bing.net/th/id/OIP.__seLqjM6Jf5bngZXz9THwHaE7?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" style="width:100%;border-radius:12px;margin-bottom:16px;">
+<strong>AgriTech – Smart Farming Support</strong><br><br>
+Technology-driven solution aimed at improving agricultural productivity through smart decision support.
+</div>
+
+</div>
+</section>
+
+<!-- CERTIFICATIONS SECTION -->
+<!-- CERTIFICATIONS SECTION -->
+<section id="certifications">
+<h3>Certifications</h3>
+<div class="grid">
+
+<!-- Oracle -->
+<div class="card">
+  <img src="https://logos-world.net/wp-content/uploads/2020/09/Oracle-Logo.png" style="width:130px;display:block;margin:auto;margin-bottom:14px;">
+  <strong>Oracle Cloud Infrastructure 2025 AI Foundations Associate</strong>
+  <br><br>
+  <div style="text-align:center;">
+    <a href="https://raw.githubusercontent.com/PallaviM-1711/Pallavi-/main/Oracle%20Certification.pdf" target="_blank" class="btn-small">
+      <i class="fas fa-eye" style="margin-right:6px;"></i>View Certification
+    </a>
+  </div>
+</div>
+
+<!-- C++ Basics -->
+<div class="card">
+  <img src="https://logos-world.net/wp-content/uploads/2023/08/Coursera-Logo.png" style="width:130px;display:block;margin:auto;margin-bottom:14px;">
+  <strong>C++ Basics: Selection and Iteration – Coursera</strong>
+  <br><br>
+  <div style="text-align:center;">
+    <a href="https://raw.githubusercontent.com/PallaviM-1711/Pallavi-/main/Selection%20and%20Iteration.pdf" target="_blank" class="btn-small">
+      <i class="fas fa-eye" style="margin-right:6px;"></i>View Certification
+    </a>
+  </div>
+</div>
+
+<!-- VLSI -->
+<div class="card">
+  <img src="https://brandslogos.com/wp-content/uploads/images/large/vlsi-logo.png" style="width:130px;display:block;margin:auto;margin-bottom:14px;">
+  <strong>VLSI Digital Design Fundamentals</strong>
+  <br><br>
+  <div style="text-align:center;">
+    <a href="https://raw.githubusercontent.com/PallaviM-1711/Pallavi-/main/VLSI.pdf" target="_blank" class="btn-small">
+      <i class="fas fa-eye" style="margin-right:6px;"></i>View Certification
+    </a>
+  </div>
+</div>
+
+<!-- NPTEL DSA -->
+<div class="card">
+  <img src="https://images.tpointtech.com/fullformpages/images/nptel-full-form.png" style="width:130px;display:block;margin:auto;margin-bottom:14px;">
+  <strong>NPTEL – Data Structures & Algorithms</strong>
+  <br><br>
+  <div style="text-align:center;">
+    <a href="https://raw.githubusercontent.com/PallaviM-1711/Pallavi-/main/Data%20Structures%20and%20Algorithms%20Design.pdf" target="_blank" class="btn-small">
+      <i class="fas fa-eye" style="margin-right:6px;"></i>View Certification
+    </a>
+  </div>
+</div>
+
+<!-- Deloitte -->
+<div class="card">
+  <img src="https://logos-world.net/wp-content/uploads/2021/08/Deloitte-Emblem.png" style="width:140px;display:block;margin:auto;margin-bottom:14px;">
+  <strong>Deloitte 2025 Data Analytics Job Simulation</strong>
+  <br><br>
+  <div style="text-align:center;">
+    <a href="https://raw.githubusercontent.com/PallaviM-1711/Pallavi-/main/Pallavi%20deolite%20certificate.pdf" target="_blank" class="btn-small">
+      <i class="fas fa-eye" style="margin-right:6px;"></i>View Certification
+    </a>
+  </div>
+</div>
+
+<!-- IBM -->
+<div class="card">
+  <img src="https://cdn.shopify.com/s/files/1/0558/6413/1764/files/Rewrite_IBM_Logo_Design_History_Evolution_7_1024x1024.jpg?v=1695273904" style="width:140px;display:block;margin:auto;margin-bottom:14px;">
+  <strong>Web Development Basics (MDL-261) – IBM SkillsBuild</strong>
+  <br><br>
+  <div style="text-align:center;">
+    <a href="https://raw.githubusercontent.com/PallaviM-1711/Pallavi-/main/IBM%20.pdf" target="_blank" class="btn-small">
+      <i class="fas fa-eye" style="margin-right:6px;"></i>View Certification
+    </a>
+  </div>
+</div>
+
+<!-- Microsoft -->
+<div class="card">
+  <img src="https://logodix.com/logo/366918.png" style="width:120px;display:block;margin:auto;margin-bottom:14px;">
+  <strong>Microsoft Applied Skills: Create and Manage Canvas Apps with Power Apps (2025)</strong>
+  <br><br>
+  <div style="text-align:center;">
+    <a href="https://raw.githubusercontent.com/PallaviM-1711/Pallavi-/main/Microsoft%20Certificate.pdf" target="_blank" class="btn-small">
+      <i class="fas fa-eye" style="margin-right:6px;"></i>View Certification
+    </a>
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- INTERNSHIPS / TRAINING SECTION -->
+<section id="internships">
+<h3>Internships / Training</h3>
+<div class="grid">
+<!-- Full Stack Web Development Intern -->
+<div class="card">
+  <img src="https://jobs.futureinterns.com/wp-content/uploads/2025/07/LOGO-1.jpg" style="width:110px;display:block;margin:auto;margin-bottom:14px;border-radius:12px"
+       alt="Full Stack Internship"
+       style="width:130px;display:block;margin:auto;margin-bottom:14px;border-radius:12px;">
+
+  <strong>Full Stack Web Development Intern – Future Interns</strong><br><br>
+
+  <ul>
+    <li>Ongoing internship: Dec 2025 – Present</li>
+    <li>Selected for Full Stack Fellowship Program</li>
+    <li>Learning and implementing HTML, CSS, and JavaScript</li>
+  </ul>
+
+  <div style="text-align:center;margin-top:12px;">
+    <a href="https://raw.githubusercontent.com/PallaviM-1711/Pallavi-/main/Offer%20letter%20Future%20Interns.pdf"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn-small">
+      <i class="fas fa-eye" style="margin-right:6px;"></i>View Offer Letter
+    </a>
+  </div>
+</div>
+
+  <!-- AI + Sustainability Virtual Intern -->
+<div class="card">
+  <img src="https://itcc.ieee.org/wp-content/uploads/AI_sustainable_ai_image_hd_2.png"
+       alt="AI and Sustainability Internship"
+       style="width:135px;display:block;margin:auto;margin-bottom:14px;border-radius:12px;">
+
+  <strong>AI + Sustainability Virtual Intern – IBM SkillsBuild</strong><br><br>
+
+  <ul>
+    <li>Completed: Dec 2025</li>
+    <li>Focused on AI and sustainability concepts</li>
+    <li>Gained exposure to industry-relevant tools, ethical AI practices, and real-world problem-solving approaches</li>
+  </ul>
+
+  <div style="text-align:center;margin-top:12px;">
+    <a href="https://raw.githubusercontent.com/PallaviM-1711/Pallavi-/main/IBM%20Internship.pdf"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn-small">
+      <i class="fas fa-eye" style="margin-right:6px;"></i>View Certificate
+    </a>
+  </div>
+</div>
+
+  <!-- Mobility Motors Experience -->
+  <div class="card">
+    <img src="https://cache.careers360.mobi/media/article_images/2025/8/27/freepik__the-style-is-candid-image-photography-with-natural__76838.JPG" style="width:120px;display:block;margin:auto;margin-bottom:14px;border-radius:12px;">
+    <strong>Retail Operator & Data Entry Operator – Mobility Motors</strong><br><br>
+    <ul>
+      <li>1 year experience handling retail operations and data entry tasks efficiently</li>
+    </ul>
+    <div style="text-align:center;margin-top:12px;">
+      <a href="#" class="btn-small"><i class="fas fa-eye" style="margin-right:6px;"></i>View</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ACHIEVEMENTS & PARTICIPATIONS SECTION -->
+<section id="achievements">
+  <h3>Achievements & Participation</h3>
+  <div class="card">
+    <ol>
+      <li>Participated in the Smart India Hackathon (SIH) organized by Alliance University, contributing to innovative problem-solving solutions in a high-pressure, competitive environment and collaborating effectively with team members.</li>
+      <li>Solved over 100 challenging problems on HackerRank in 2025, enhancing my problem-solving skills, coding efficiency, algorithmic understanding, and logical reasoning abilities.</li>
+      <li>Secured 3rd place in Pradyut Parva-2 organized by Sri Sairam College, showcasing creativity, technical skills, and teamwork in executing projects under competition.</li>
+      <li>Active member of NSS (National Service Scheme), participating in community service and social development initiatives, which strengthened my leadership, organizational, and interpersonal skills.</li>
+    </ol>
+  </div>
+</section>
+
+
+<section id="accounts">
+<h3>Connect With Me</h3>
+<div class="card accounts">
+<p>📧 pallavim1711@gmail.com</p>
+<p>🏫 mpallaviBTECH24@ced.alliance.edu.in</p>
+<p>📞 +91 8123176293</p>
+<p>🔗 <a href="https://www.linkedin.com/in/pallavi-m-569a66332">LinkedIn</a></p>
+<p>💻 <a href="https://github.com/PallaviM-1711">GitHub</a></p>
+<p>🧠 <a href="https://leetcode.com/u/PallaviM-1711/">LeetCode</a></p>
+<p>⚙️ <a href="https://www.hackerrank.com/profile/1356_PallaviM">HackerRank</a></p>
+</div>
+</section>
+
+<section id="contact">
+<h3>Contact Me</h3>
+<form action="https://formspree.io/f/xbdrerwe" method="POST" class="contact-form">
+
+  <input type="text" name="name" placeholder="Your Name" required>
+
+  <input type="email" name="email" placeholder="Your Email" required>
+
+  <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+
+  <button type="submit">Send Message</button>
+
+</form>
+</section>  
+
+<footer class="footer">
+  <div class="footer-grid">
+
+    <!-- LEFT -->
+    <div>
+      <h4>Pallavi M</h4>
+      <p>Computer Science Engineering Student & Aspiring Software Developer</p>
+      <p style="margin-top:12px;">
+      
+Passionate about designing and developing efficient software solutions with a strong focus on web technologies and problem-solving. Enthusiastic about learning new tools and frameworks, writing clean and scalable code, and continuously improving technical skills to adapt to evolving industry trends.
+      </p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#experience">Experience</a>
+      <a href="#connect">Connect</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <!-- CONNECT -->
+    <div>
+      <h4>Connect</h4>
+
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/in/pallavi-m-569a66332" target="_blank" aria-label="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://github.com/PallaviM-1711" target="_blank" aria-label="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://leetcode.com/u/PallaviM-1711/" target="_blank" aria-label="LeetCode">
+          <i class="fas fa-code"></i>
+        </a>
+        <a href="https://www.hackerrank.com/profile/1356_PallaviM" target="_blank" aria-label="HackerRank">
+          <i class="fab fa-hackerrank"></i>
+        </a>
+      </div>
+
+      <p>📧 pallavim1711@gmail.com</p>
+      <p>🏫 mpallaviBTECH24@ced.alliance.edu.in</p>
+      <p>📞 +91 8123176293</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Pallavi M. All rights reserved.
+  </div>
+</footer>
